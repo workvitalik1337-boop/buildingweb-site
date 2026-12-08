@@ -27,50 +27,58 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-s
 .wrap{max-width:1240px;margin:0 auto}
 h1,h2,h3{font-family:"Familjen Grotesk",Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
 p{margin:0}
-.top{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 48px;align-items:end}
-.brand{font:700 18px/1 "Familjen Grotesk",sans-serif;display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.top{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px 48px;align-items:center}
+.brand{font:700 18px/1 "Familjen Grotesk",sans-serif;display:flex;align-items:center;gap:8px;margin-bottom:32px}
 .brand i{width:14px;height:14px;background:var(--red);border-radius:3px;display:block}
 h1{font-size:clamp(34px,5.4vw,58px);font-weight:700;max-width:15ch}
-.lede{color:var(--soft);font-size:17px;margin-top:16px;max-width:52ch}
-.contact{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
-.price{display:flex;gap:28px;flex-wrap:wrap}
+.lede{color:var(--soft);font-size:18px;margin-top:16px;max-width:48ch}
+.contact{display:flex;flex-direction:column;gap:16px;align-items:flex-start;margin-top:32px}
+.price{display:flex;gap:32px;flex-wrap:wrap}
 .price b{display:block;font:700 34px/1 "Familjen Grotesk",sans-serif;white-space:nowrap}
 .price span{color:var(--soft);font-size:14px}
-.wa{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:15px 22px;border-radius:999px;min-height:48px}
+.wa{display:inline-flex;align-items:center;gap:8px;background:var(--wa);color:#fff;text-decoration:none;font-weight:600;font-size:17px;padding:12px 24px;border-radius:999px;min-height:48px;transition:filter .15s cubic-bezier(.2,.7,.2,1),transform .15s cubic-bezier(.2,.7,.2,1)}
 .wa:hover{filter:brightness(1.08)}
+.wa:active{transform:scale(.98)}
+a:focus-visible,video:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
 .wa svg{width:22px;height:22px;flex:none}
-.num{font-size:15px;color:var(--soft)}
+.num{font-size:14px;color:var(--soft)}
 .num b{color:var(--ink);white-space:nowrap}
 .works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.work{background:var(--card);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.work{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .work.lead{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr)}
 .vid{position:relative;aspect-ratio:16/9;background:#000}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.info{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px}
-.work.lead .info{justify-content:center;padding:28px}
-.more{color:var(--red);font-weight:600;text-decoration:none;margin-top:6px}
+.info{padding:24px;display:flex;flex-direction:column;gap:8px}
+.work.lead .info{justify-content:center;padding:32px}
+.more{color:var(--red);font-weight:600;text-decoration:none;margin-top:8px;align-self:flex-start}
 .more:hover{text-decoration:underline}
-.tag{align-self:flex-start;background:var(--red);color:#fff;font-size:13px;font-weight:600;padding:4px 10px;border-radius:6px}
+.tag{align-self:flex-start;color:var(--soft);font-size:14px;font-weight:500}
 .info h3{font-size:clamp(24px,2.4vw,30px)}
-.info p{color:var(--soft);font-size:15.5px}
-.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:28px}
-.how h3{font-size:19px;margin-bottom:6px}
-.how p{color:var(--soft);font-size:15px}
-.how .n{font:700 40px/1 "Familjen Grotesk",sans-serif;color:var(--red);display:block;margin-bottom:10px}
+.info p{color:var(--soft);font-size:16px}
+.how{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:32px}
+.how h3{font-size:20px;margin-bottom:8px}
+.how p{color:var(--soft);font-size:16px}
+.how .n{font:700 40px/1 "Familjen Grotesk",sans-serif;color:var(--red);display:block;margin-bottom:12px}
 .close{background:var(--red);color:#fff}
 .close .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
 .close h2{font-size:clamp(28px,3.6vw,42px);max-width:20ch}
 .close .wa{background:#fff;color:#141210}
 .close .wa svg{color:var(--wa)}
-.stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px;border-top:1px solid var(--line);padding-top:28px}
+.stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;border-top:1px solid var(--line);padding-top:32px}
 .stack h2{font-size:clamp(26px,3vw,36px)}
-.stack p{color:var(--soft);font-size:15.5px;margin-top:10px;max-width:42ch}
+.stack p{color:var(--soft);font-size:16px;margin-top:12px;max-width:42ch}
+.groups{display:grid;gap:24px}
+.groups h3{font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--soft);letter-spacing:0;margin-bottom:12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
-.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14.5px;font-weight:500;white-space:nowrap}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500;white-space:nowrap}
+.chips.new span{background:transparent;border-color:var(--ink)}
+.pass-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:8px}
+.pass{width:100%;max-width:560px;--hairline-plate:var(--bg);--hairline-hi:var(--red);--hairline-stroke:1}
+.pass-fig figcaption{font-size:14px;color:var(--soft);min-height:1.5em;font-variant-numeric:tabular-nums}
 @media(max-width:900px){.stack{grid-template-columns:1fr}}
 footer{color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media(max-width:900px){.top{grid-template-columns:1fr}.work.lead{grid-template-columns:1fr}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.top{grid-template-columns:1fr}.pass{max-width:440px}.work.lead{grid-template-columns:1fr}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.works{grid-template-columns:1fr}.how{grid-template-columns:1fr}.price b{font-size:28px}}
 @media(prefers-reduced-motion:reduce){.vid video{animation:none}}
 </style>
@@ -86,15 +94,19 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div>
         <h1>Websites for restaurants, built in about a week</h1>
         <p class="lede">Your menu, opening hours, location and bookings on one fast site that works properly on phones, where most of your guests find you. Here are three we made recently.</p>
-      </div>
-      <div class="contact">
+        <div class="contact">
         <div class="price">
           <div><b>$350</b><span>website, one time</span></div>
           <div><b>$50/mo</b><span>hosting, updates, changes</span></div>
         </div>
         <a class="wa" href="https://wa.me/380665702462"><svg><use href="#wa"/></svg>Message us on WhatsApp</a>
         <p class="num">WhatsApp <b>+380 66 570 2462</b> · Vitaliy Grande</p>
+        </div>
       </div>
+      <figure class="pass-fig">
+        <div class="pass" data-pass tabindex="0"></div>
+        <figcaption data-pass-read aria-live="polite">Point at a plate</figcaption>
+      </figure>
     </div>
   </div>
 </header>
@@ -145,8 +157,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div>
       <h2>Built with modern tools</h2>
       <p>The same languages and frameworks today's professional developers use, so your site is fast, secure and easy to grow later: online ordering, bookings, more languages.</p>
+      <p>New: interactive line drawings and smooth motion, like the kitchen pass at the top of this page.</p>
     </div>
-    <div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Vue</span><span>Node.js</span><span>Python</span><span>PHP</span><span>Tailwind CSS</span><span>SQL</span><span>Git</span><span>GitHub</span><span>WordPress</span><span>Figma</span></div>
+    <div class="groups">
+    <div><h3>Languages and frameworks</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Vue</span><span>Node.js</span><span>Python</span><span>PHP</span><span>Tailwind CSS</span><span>SQL</span><span>Git</span><span>GitHub</span><span>WordPress</span><span>Figma</span></div></div>
+    <div><h3>New in the studio</h3><div class="chips new"><span>Interactive SVG illustrations</span><span>GSAP animation</span><span>Lenis smooth scroll</span><span>React Bits components</span><span>Design systems</span><span>Hairline line drawings</span></div></div>
+    </div>
   </div>
 </section>
 
@@ -173,5 +189,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 }
 </script>
 
+<script src="js/pass.js" defer></script>
 </body>
 </html>
