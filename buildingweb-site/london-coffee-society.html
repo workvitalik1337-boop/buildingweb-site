@@ -92,6 +92,27 @@ p{margin:0}
 footer{font-size:14px;color:var(--soft)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.hero .top,.idea .wrap,.step .txt{grid-template-columns:1fr}.phones{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding:12px}.phones img{border-width:3px;border-radius:12px}.facts,.sw{grid-template-columns:repeat(2,minmax(0,1fr))}.type{grid-template-columns:1fr}.list{grid-template-columns:1fr}.hero .shot{margin-bottom:-50px}.idea{padding-top:calc(50px + 36px)}}
+
+/* motion */
+html{scroll-behavior:smooth}
+.rv{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+.zoom{overflow:hidden;position:relative}
+.zoom img{transform:scale(1.04);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.rv.in .zoom img,.zoom.in img{transform:scale(1)}
+.zoom:hover img{transform:scale(1.015)}
+.zoom::after{content:"Tap to enlarge";position:absolute;right:12px;bottom:12px;background:rgba(25,61,50,.88);color:#F5F0E7;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;opacity:0;transition:opacity .3s}
+.zoom:hover::after{opacity:1}
+.progress{position:fixed;left:0;top:0;height:3px;background:var(--brass);width:0;z-index:60}
+.lb{position:fixed;inset:0;background:#0f1d18;z-index:80;display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .3s}
+.lb.open{opacity:1;pointer-events:auto}
+.lb .sc{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:56px max(3vw,10px) 24px}
+.lb img{width:100%;max-width:2048px;margin:0 auto;border-radius:8px;cursor:zoom-in;transition:max-width .3s}
+.lb.full img{max-width:none;width:2048px;cursor:zoom-out}
+.lb button{position:absolute;top:10px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.4);color:#fff;font-size:22px;cursor:pointer}
+.lb .x{right:12px}.lb .z{right:64px;font-size:18px}
+.lb .cap{position:absolute;left:16px;top:20px;color:var(--brass);font-family:"Playfair Display",serif;font-style:italic;font-size:17px;right:120px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.zoom img{transform:none;transition:none}}
 </style>
 </head>
 <body>
@@ -114,11 +135,11 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div><b>8</b><span>colours and 3 fonts in one design system</span></div>
       <div><b>44px</b><span>touch targets, built phone first</span></div>
     </div>
-    <div class="shot" style="margin-top:28px"><img src="media/lcs2/hero.jpg" alt="London Coffee Society home page with the arched pub window and the Full English" width="1920" height="1530"></div>
+    <div class="shot" style="margin-top:28px"><img src="media/lcs2/hero.jpg" alt="London Coffee Society home page with the arched pub window and the Full English" width="2048" height="1530"></div>
   </div>
 </header>
 
-<section class="band idea">
+<section class="band idea rv">
   <div class="wrap">
     <h2>The idea: a London pub, set in a modern breakfast room</h2>
     <div>
@@ -137,56 +158,56 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="band" style="padding-top:0">
   <div class="wrap">
     <p class="hint">Tap any screenshot to open it full size.</p>
-    <article class="step">
+    <article class="step rv">
       <div class="txt"><div><span class="num">01 · Welcome</span><h3>A welcome that feels like the café</h3></div><div><p>Polaroid-style photos of breakfast and a latte sit beside a short welcome, so guests understand what kind of place this is before they scroll on.</p></div></div>
-      <a class="shot zoom" href="media/lcs2/mornings.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/mornings.jpg" alt="A welcome that feels like the café" width="1920"></a>
+      <a class="shot zoom lbl" href="media/lcs2/mornings.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/mornings.jpg" alt="A welcome that feels like the café" width="2048"></a>
     </article>
-    <article class="step">
+    <article class="step rv">
       <div class="txt"><div><span class="num">02 · Favourites</span><h3>The best plates first</h3></div><div><p>A short selection of signature dishes with big photos, like a waiter recommending what to order before you see the full menu.</p></div></div>
-      <a class="shot zoom" href="media/lcs2/favourites.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/favourites.jpg" alt="The best plates first" width="1920"></a>
+      <a class="shot zoom lbl" href="media/lcs2/favourites.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/favourites.jpg" alt="The best plates first" width="2048"></a>
     </article>
-    <article class="step">
+    <article class="step rv">
       <div class="txt"><div><span class="num">03 · Menu</span><h3>A menu board that jumps to each category</h3></div><div><p>Full English, Avo Brekkies, Benny Brothers, Sweets, Smoothie Bowls, Extras. The category bar stays at the top, so one tap takes a guest straight to what they want.</p><p class="why"><b>Why:</b> Nobody scrolls through 19 dishes on a phone. Categories cut the menu into small, easy pieces.</p></div></div>
-      <a class="shot zoom" href="media/lcs2/menu.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/menu.jpg" alt="A menu board that jumps to each category" width="1920"></a>
+      <a class="shot zoom lbl" href="media/lcs2/menu.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/menu.jpg" alt="A menu board that jumps to each category" width="2048"></a>
     </article>
-    <article class="step">
+    <article class="step rv">
       <div class="txt"><div><span class="num">04 · Avo Brekkies</span><h3>A sage-green grid for the avocado dishes</h3></div><div><p>Each category gets its own layout and background colour. Avocado dishes sit in a light grid, every dish with its own photo, number, description and price.</p></div></div>
-      <a class="shot zoom" href="media/lcs2/avo.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/avo.jpg" alt="A sage-green grid for the avocado dishes" width="1920"></a>
+      <a class="shot zoom lbl" href="media/lcs2/avo.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/avo.jpg" alt="A sage-green grid for the avocado dishes" width="2048"></a>
     </article>
-    <article class="step">
+    <article class="step rv">
       <div class="txt"><div><span class="num">05 · Benny Brothers</span><h3>A premium two-column list for the Benedicts</h3></div><div><p>The Benedicts and scrambles are set like a printed menu: two columns, small photos, numbers and prices in a typewriter face.</p></div></div>
-      <a class="shot zoom" href="media/lcs2/benny.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/benny.jpg" alt="A premium two-column list for the Benedicts" width="1920"></a>
+      <a class="shot zoom lbl" href="media/lcs2/benny.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/benny.jpg" alt="A premium two-column list for the Benedicts" width="2048"></a>
     </article>
-    <article class="step">
+    <article class="step rv">
       <div class="txt"><div><span class="num">06 · Variations</span><h3>Pick a variation, and the price follows</h3></div><div><p>Some dishes come in versions: with Serrano ham or with chorizo salami. Tap a version and the price changes on the spot.</p><p class="why"><b>Why:</b> Fewer questions for staff and no surprises at the till.</p></div></div>
-      <a class="shot zoom" href="media/lcs2/variation.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/variation.jpg" alt="Pick a variation, and the price follows" width="1920"></a>
+      <a class="shot zoom lbl" href="media/lcs2/variation.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/variation.jpg" alt="Pick a variation, and the price follows" width="2048"></a>
     </article>
-    <article class="step">
+    <article class="step rv">
       <div class="txt"><div><span class="num">07 · Sweets</span><h3>An oak spotlight for the sweet dishes</h3></div><div><p>Sweets get a dark oak background and one large framed photo, so the French toast feels like a treat.</p></div></div>
-      <a class="shot zoom" href="media/lcs2/sweets.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/sweets.jpg" alt="An oak spotlight for the sweet dishes" width="1920"></a>
+      <a class="shot zoom lbl" href="media/lcs2/sweets.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/sweets.jpg" alt="An oak spotlight for the sweet dishes" width="2048"></a>
     </article>
-    <article class="step">
+    <article class="step rv">
       <div class="txt"><div><span class="num">08 · Smoothie Bowls</span><h3>Round plates for round bowls</h3></div><div><p>Smoothie bowls are shown in round frames with a small stamp. Details like this make the site feel made for this café, not built from a template.</p></div></div>
-      <a class="shot zoom" href="media/lcs2/smoothie.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/smoothie.jpg" alt="Round plates for round bowls" width="1920"></a>
+      <a class="shot zoom lbl" href="media/lcs2/smoothie.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/smoothie.jpg" alt="Round plates for round bowls" width="2048"></a>
     </article>
-    <article class="step">
+    <article class="step rv">
       <div class="txt"><div><span class="num">09 · Our story</span><h3>A little bit of London in Budapest</h3></div><div><p>A short page about the place and why it exists, with interior photos in a pub-window frame. It gives guests a reason to choose this café over the one next door.</p></div></div>
-      <a class="shot zoom" href="media/lcs2/story.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/story.jpg" alt="A little bit of London in Budapest" width="1920"></a>
+      <a class="shot zoom lbl" href="media/lcs2/story.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/story.jpg" alt="A little bit of London in Budapest" width="2048"></a>
     </article>
-    <article class="step">
+    <article class="step rv">
       <div class="txt"><div><span class="num">10 · Gallery</span><h3>An asymmetric gallery with a lightbox</h3></div><div><p>Plates, coffee and the room in a lively mosaic of different sizes. Click any photo to see it full screen.</p></div></div>
-      <a class="shot zoom" href="media/lcs2/gallery.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/gallery.jpg" alt="An asymmetric gallery with a lightbox" width="1920"></a>
+      <a class="shot zoom lbl" href="media/lcs2/gallery.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/gallery.jpg" alt="An asymmetric gallery with a lightbox" width="2048"></a>
     </article>
-    <article class="step">
+    <article class="step rv">
       <div class="txt"><div><span class="num">11 · Contact</span><h3>Hours, map and a live pub clock</h3></div><div><p>Opening hours, an illustrated map and a Victorian wall clock that shows the real Budapest time, so guests see at a glance whether the café is open now.</p><p class="why"><b>Why:</b> "Are they open?" is the most common question a restaurant site has to answer.</p></div></div>
-      <a class="shot zoom" href="media/lcs2/contact.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/contact.jpg" alt="Hours, map and a live pub clock" width="1920"></a>
+      <a class="shot zoom lbl" href="media/lcs2/contact.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/contact.jpg" alt="Hours, map and a live pub clock" width="2048"></a>
     </article>
-    <article class="step">
+    <article class="step rv">
       <div class="txt"><div><span class="num">12 · Phone</span><h3>Designed for the phone, not shrunk to fit</h3></div><div><p>Most guests open a restaurant site on their phone. So the phone version is designed on its own: big text, a category bar that scrolls sideways and stays on top, a single column of dishes, buttons big enough for a thumb, and a full-screen menu.</p></div></div>
       <div class="phones">
-        <figure><a href="media/lcs2/m-hero.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/m-hero.jpg" alt="Home page on a phone" width="585" height="1266"></a><figcaption>Home</figcaption></figure>
-        <figure><a href="media/lcs2/m-menu.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/m-menu.jpg" alt="Menu with sticky category bar on a phone" width="585" height="1266"></a><figcaption>Menu with category bar</figcaption></figure>
-        <figure><a href="media/lcs2/m-nav.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/m-nav.jpg" alt="Full-screen site menu on a phone" width="585" height="1266"></a><figcaption>Full-screen site menu</figcaption></figure>
+        <figure><a class="lbl" href="media/lcs2/m-hero.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/m-hero.jpg" alt="Home page on a phone" width="585" height="1266"></a><figcaption>Home</figcaption></figure>
+        <figure><a class="lbl" href="media/lcs2/m-menu.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/m-menu.jpg" alt="Menu with sticky category bar on a phone" width="585" height="1266"></a><figcaption>Menu with category bar</figcaption></figure>
+        <figure><a class="lbl" href="media/lcs2/m-nav.jpg" target="_blank" rel="noopener"><img loading="lazy" src="media/lcs2/m-nav.jpg" alt="Full-screen site menu on a phone" width="585" height="1266"></a><figcaption>Full-screen site menu</figcaption></figure>
       </div>
     </article>
   </div>
@@ -197,7 +218,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <span class="num">Design system</span>
     <h2>Colours and type, chosen once and used everywhere</h2>
     <p class="sub">Eight colours from a London pub and three fonts, each with one job. That is why every page looks like part of the same place.</p>
-    <div class="sw">
+    <div class="sw rv">
       <div><i style="background:#193D32"></i><span>Forest Green<small>#193D32</small></span></div>
       <div><i style="background:#EDE5D7"></i><span>Vintage Cream<small>#EDE5D7</small></span></div>
       <div><i style="background:#F5F0E7"></i><span>Warm Ivory<small>#F5F0E7</small></span></div>
@@ -207,7 +228,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div><i style="background:#77765C"></i><span>Muted Sage<small>#77765C</small></span></div>
       <div><i style="background:#302F2B"></i><span>Charcoal<small>#302F2B</small></span></div>
     </div>
-    <div class="type">
+    <div class="type rv">
       <div><small>Playfair Display · headings</small><p class="t1">A Proper British Breakfast</p></div>
       <div><small>Manrope · text</small><p class="t2">Fried eggs, Lincolnshire sausages, roasted Portobello mushrooms, bacon rashers, baked beans.</p></div>
       <div><small>Special Elite · prices</small><p class="t3">No. 08 · 3,800 Ft</p></div>
@@ -219,7 +240,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="band yours">
   <div class="wrap">
     <h2>What your restaurant gets</h2>
-    <div class="list">
+    <div class="list rv">
       <div><span class="num">1</span><div><b>An idea from your place</b><p>Your cuisine, your room, your street. Not a template with your logo on it.</p></div></div>
       <div><span class="num">2</span><div><b>Your menu, easy on a phone</b><p>Categories, photos, prices and variations, with one tap to each section.</p></div></div>
       <div><span class="num">3</span><div><b>Hours, map and booking</b><p>The answers guests look for first, right where they expect them.</p></div></div>
@@ -244,5 +265,27 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <footer class="band">
   <div class="wrap"><span>BuildingWEB · Vitaliy Grande</span><a href="./">See all our work</a></div>
 </footer>
+
+<div class="progress" id="prog"></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot"><span class="cap" id="lbcap"></span><button class="z" id="lbz" aria-label="Zoom">⤢</button><button class="x" id="lbx" aria-label="Close">×</button><div class="sc" id="lbsc"><img id="lbimg" alt=""></div></div>
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const els=[...document.querySelectorAll('.rv')];
+  if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));}
+  else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e));}
+  const prog=document.getElementById('prog');
+  const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%';};
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+  const lb=document.getElementById('lb'),img=document.getElementById('lbimg'),cap=document.getElementById('lbcap'),sc=document.getElementById('lbsc');
+  const close=()=>{lb.classList.remove('open','full');document.body.style.overflow='';};
+  document.querySelectorAll('a.lbl').forEach(a=>a.addEventListener('click',ev=>{ev.preventDefault();img.src=a.getAttribute('href');const i=a.querySelector('img');cap.textContent=i?i.alt:'';lb.classList.add('open');document.body.style.overflow='hidden';sc.scrollTop=0;}));
+  document.getElementById('lbx').addEventListener('click',close);
+  const toggle=()=>lb.classList.toggle('full');
+  document.getElementById('lbz').addEventListener('click',toggle);img.addEventListener('click',toggle);
+  lb.addEventListener('click',e=>{if(e.target===lb||e.target===sc)close();});
+  addEventListener('keydown',e=>{if(e.key==='Escape')close();});
+}
+</script>
 </body>
 </html>
