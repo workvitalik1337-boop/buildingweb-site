@@ -60,6 +60,12 @@ h1{font-size:clamp(34px,5.4vw,58px);font-weight:700;max-width:15ch}
 .close h2{font-size:clamp(28px,3.6vw,42px);max-width:20ch}
 .close .wa{background:#fff;color:#141210}
 .close .wa svg{color:var(--wa)}
+.stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 48px;border-top:1px solid var(--line);padding-top:28px}
+.stack h2{font-size:clamp(26px,3vw,36px)}
+.stack p{color:var(--soft);font-size:15.5px;margin-top:10px;max-width:42ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
+.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 14px;font-size:14.5px;font-weight:500;white-space:nowrap}
+@media(max-width:900px){.stack{grid-template-columns:1fr}}
 footer{color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:900px){.top{grid-template-columns:1fr}.work.lead{grid-template-columns:1fr}.how{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -126,6 +132,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div><span class="n">2</span><h3>We design yours</h3><p>A site made for your place: your dishes, your photos, your colours. Not a template.</p></div>
     <div><span class="n">3</span><h3>It goes live</h3><p>About a week from start. We set up the domain, Google and the booking link for you.</p></div>
     <div><span class="n">4</span><h3>We keep it fresh</h3><p>New menu, new prices, holiday hours: send a message and we change it.</p></div>
+  </div>
+</section>
+
+<section class="band" style="padding-top:0">
+  <div class="wrap stack">
+    <div>
+      <h2>Built with modern tools</h2>
+      <p>The same languages and frameworks today's professional developers use, so your site is fast, secure and easy to grow later: online ordering, bookings, more languages.</p>
+    </div>
+    <div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Vue</span><span>Node.js</span><span>Python</span><span>PHP</span><span>Tailwind CSS</span><span>SQL</span><span>Git</span><span>GitHub</span><span>WordPress</span><span>Figma</span></div>
   </div>
 </section>
 
