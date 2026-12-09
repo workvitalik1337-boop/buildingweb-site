@@ -6,6 +6,7 @@
 <meta property="og:title" content="BuildingWEB: websites for restaurants">
 <meta property="og:description" content="Restaurant websites built in about a week. Now $220 one time (was $350), $45/month support. See our recent work.">
 <meta property="og:image" content="https://workvitalik1337-boop.github.io/buildingweb-site/media/kpub.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%274%27 fill=%27%23e3352b%27/%3E%3C/svg%3E">
 <title>BuildingWEB Restaurant Websites</title>
 <meta name="description" content="Restaurant websites by BuildingWEB: recent work, price, and WhatsApp contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -68,11 +69,15 @@ a:focus-visible,video:focus-visible{outline:2px solid var(--ink);outline-offset:
 .stack{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:24px 48px;border-top:1px solid var(--line);padding-top:32px}
 .stack h2{font-size:clamp(26px,3vw,36px)}
 .stack p{color:var(--soft);font-size:16px;margin-top:12px;max-width:42ch}
-.groups{display:grid;gap:24px}
-.groups h3{font:600 14px/1.4 Inter,system-ui,sans-serif;color:var(--soft);letter-spacing:0;margin-bottom:12px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start}
-.chips span{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 16px;font-size:14px;font-weight:500;white-space:nowrap}
-.chips.new span{background:transparent;border-color:var(--ink)}
+.gets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
+.gets li{display:flex;flex-direction:column;gap:4px;padding-left:20px;position:relative}
+.gets li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:2px;background:var(--red)}
+.gets b{font-weight:600}
+.gets span{color:var(--soft);font-size:15px}
+.dock{display:none}
+@media(max-width:600px){.gets{grid-template-columns:1fr}
+.dock{display:flex;position:fixed;left:16px;right:16px;bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:10;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+body{padding-bottom:88px}}
 @media(max-width:900px){.stack{grid-template-columns:1fr}}
 footer{color:var(--soft);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
@@ -98,7 +103,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <div><b><s aria-label="was $350">$350</s>$220</b><span>website, one time, new price</span></div>
           <div><b>$45/mo</b><span>hosting, updates, changes</span></div>
         </div>
-        <a class="wa" href="https://wa.me/380665702462"><svg><use href="#wa"/></svg>Message us on WhatsApp</a>
+        <a class="wa" href="https://wa.me/380665702462?text=Hi%2C%20I%27d%20like%20a%20website%20for%20my%20restaurant.%20It%27s%20called%3A%20"><svg><use href="#wa"/></svg>Message us on WhatsApp</a>
         <p class="num">WhatsApp <b>+380 66 570 2462</b> · Vitaliy Grande</p>
       </div>
     </div>
@@ -149,22 +154,28 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <section class="band" style="padding-top:0">
   <div class="wrap stack">
     <div>
-      <h2>Built with modern tools</h2>
-      <p>The same languages and frameworks today's professional developers use, so your site is fast, secure and easy to grow later: online ordering, bookings, more languages.</p>
+      <h2>What your restaurant gets</h2>
+      <p>Everything a guest looks for before they visit, on a site built with the same modern tools professional developers use, so it loads fast and can grow later.</p>
     </div>
-    <div class="groups">
-    <div><h3>Languages and frameworks</h3><div class="chips"><span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>TypeScript</span><span>React</span><span>Next.js</span><span>Vue</span><span>Node.js</span><span>Python</span><span>PHP</span><span>Tailwind CSS</span><span>SQL</span><span>Git</span><span>GitHub</span><span>WordPress</span><span>Figma</span></div></div>
-    <div><h3>New in the studio</h3><div class="chips new"><span>Interactive SVG illustrations</span><span>GSAP animation</span><span>Lenis smooth scroll</span><span>React Bits components</span><span>Design systems</span></div></div>
-    </div>
+    <ul class="gets">
+      <li><b>Your full menu</b><span>Dishes, prices and photos, easy to read on a phone.</span></li>
+      <li><b>Hours, address and map</b><span>Guests find you and know when you're open.</span></li>
+      <li><b>Bookings</b><span>Your booking link or a call button, one tap away.</span></li>
+      <li><b>Found on Google</b><span>We set up the domain and your Google listing link.</span></li>
+      <li><b>More than one language</b><span>For tourists and locals alike, when you need it.</span></li>
+      <li><b>Changes by message</b><span>New menu, new prices, holiday hours: WhatsApp us and it's done.</span></li>
+    </ul>
   </div>
 </section>
 
 <section class="band close">
   <div class="wrap">
     <h2>Like what you see? Let's make yours.</h2>
-    <a class="wa" href="https://wa.me/380665702462"><svg><use href="#wa"/></svg>WhatsApp +380 66 570 2462</a>
+    <a class="wa" href="https://wa.me/380665702462?text=Hi%2C%20I%27d%20like%20a%20website%20for%20my%20restaurant.%20It%27s%20called%3A%20"><svg><use href="#wa"/></svg>WhatsApp +380 66 570 2462</a>
   </div>
 </section>
+
+<a class="wa dock" href="https://wa.me/380665702462?text=Hi%2C%20I%27d%20like%20a%20website%20for%20my%20restaurant.%20It%27s%20called%3A%20" aria-label="Message us on WhatsApp"><svg><use href="#wa"/></svg>Message us on WhatsApp</a>
 
 <footer class="band">
   <div class="wrap"><span>BuildingWEB · Vitaliy Grande</span><span>Restaurant and small business websites</span></div>
